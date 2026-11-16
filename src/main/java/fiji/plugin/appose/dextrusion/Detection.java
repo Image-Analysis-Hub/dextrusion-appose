@@ -424,7 +424,7 @@ public class Detection extends DynamicCommand implements Initializable
 				.subscribeProgress( this::showProgress ) // report progress visually
 				.subscribeOutput( this::showProgress ) // report output visually
 				.subscribeError( IJ::log ) // log problems
-	            .environment(envName)  // choose env based on OS (to get cuda or not)
+	            //.environment(envName)  // choose env based on OS (to get cuda or not)
 				.build(); // create the environment
 		hideProgress();
 
@@ -432,7 +432,8 @@ public class Detection extends DynamicCommand implements Initializable
 		 * Using this environment, we create a service that will run the Python
 		 * script.
 		 */
-		try ( Service python = env.python() ) 
+		final Environment activated = env.activate(envName);
+		try ( Service python = activated.python() ) 
 		{
 			// Import all that depends on numpy for Windows
 			python.init("import os\n"

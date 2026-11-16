@@ -470,7 +470,6 @@ public class AppUtils
 		        String fullPath = new File(directory, fileName).getAbsolutePath();
 		        IJ.log("Movie full path: " + fullPath);
 		        return fullPath;
-		       
 		    }
 		} 
 		else 
