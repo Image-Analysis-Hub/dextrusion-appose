@@ -21,20 +21,11 @@
  */
 package fiji.plugin.appose.dextrusion;
 
-import static fiji.plugin.appose.dextrusion.AppUtils.rawWraps;
-import static fiji.plugin.appose.dextrusion.AppUtils.transferCalibration;
-import static fiji.plugin.appose.dextrusion.AppUtils.setChannelsLUT;
-import static fiji.plugin.appose.dextrusion.AppUtils.getScript;
-
-import java.awt.Color;
 import java.awt.EventQueue;
 import java.awt.Font;
 import java.awt.Window;
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -47,9 +38,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JProgressBar;
 import javax.swing.WindowConstants;
 import javax.swing.filechooser.FileNameExtensionFilter;
-import javax.swing.filechooser.FileSystemView;
 
-import org.apache.commons.io.IOUtils;
 import org.apposed.appose.Appose;
 import org.apposed.appose.BuildException;
 import org.apposed.appose.Environment;
@@ -69,14 +58,14 @@ import org.scijava.plugin.Plugin;
 import org.scijava.prefs.PrefService;
 import org.scijava.task.TaskService;
 
-
+import static fiji.plugin.appose.dextrusion.AppUtils.getScript;
+import static fiji.plugin.appose.dextrusion.AppUtils.rawWraps;
+import static fiji.plugin.appose.dextrusion.AppUtils.setChannelsLUT;
+import static fiji.plugin.appose.dextrusion.AppUtils.transferCalibration;
 import ij.CompositeImage;
 import ij.IJ;
 import ij.ImagePlus;
 import ij.WindowManager;
-import ij.gui.PointRoi;
-import ij.io.FileInfo;
-import ij.plugin.frame.RoiManager;
 import net.imagej.ImgPlus;
 import net.imglib2.appose.NDArrays;
 import net.imglib2.appose.ShmImg;
@@ -116,6 +105,9 @@ public class Detection extends DynamicCommand implements Initializable
 	@Parameter( label="Typical extrusion duration (frames)", description="Approximate cell extrusion duration (number of frames where it's visible), used to scale the movie temporally")
 	private double extrusion_duration = 4.5;
 	
+	@Parameter( label="Typical division duration (frames)", description="Approximate cell division duration (number of frames where it's visible), used to scale the movie temporally")
+	private double division_duration = 2;
+	
 	
 	@Parameter( label="-------", description="Information", visibility=ItemVisibility.MESSAGE )
 	private String roi_parameters = "--------- ROI parameters";
@@ -146,12 +138,16 @@ public class Detection extends DynamicCommand implements Initializable
 	{
 		// Download and install if necessary the notum model
 		String model_name = prefService.get(AdvancedParameters.class, "model_choice", "notum_all");
+		String custom_model = prefService.get(AdvancedParameters.class, "custom_model", null);
 		String model_url = "https://github.com/Image-Analysis-Hub/DeXtrusion/raw/refs/heads/main/DeXNets/"+model_name+".zip";
 		String model_local_dir = AppUtils.createLocalDirectory( "dextrusion" );
 
 		try 
 		{
-			model_dir = AppUtils.downloadAndExtract( model_local_dir, model_name, model_url );
+			if (custom_model == null )
+				model_dir = AppUtils.downloadAndExtract( model_local_dir, model_name, model_url );
+			else
+				model_dir = custom_model;
 		}
 		catch ( final IOException e )
 		{
@@ -176,6 +172,19 @@ public class Detection extends DynamicCommand implements Initializable
 		System.out.println(""+model_name);
 		infoItem.setValue( this, " "+model_name+" with events:"+evt_names);
 		infoItem.setPersisted(false);
+
+		// check if extrusion and division are in the list of events
+		boolean hasExtrusion = Arrays.asList(event_names).contains("extrusion");
+		if (!hasExtrusion) 
+		{
+			setInput("extrusion_duration", 0);
+		}
+		boolean hasDivision = Arrays.asList(event_names).contains("division");
+		if (!hasDivision) 
+		{
+			setInput("division_duration", 0);
+		}
+		
 		
 		for ( int i=0; i<event_names.length; i++ )
 		{
@@ -381,6 +390,7 @@ public class Detection extends DynamicCommand implements Initializable
 		// Put all parameters to pass to run dextrusion
 		inputs.put( "cell_diameter", cell_diameter );
 		inputs.put( "extrusion_duration", extrusion_duration );
+		inputs.put( "divission_duration", division_duration );
 		//inputs.put( "model", modelDirectory.getAbsolutePath() );
 		inputs.put( "model", model_dir );
 		inputs.put( "get_probabilities", get_probabilities );

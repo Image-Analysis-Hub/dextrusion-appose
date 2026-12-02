@@ -35,6 +35,7 @@ public class DeXtrusionConfig
     private int[]       nbTemporalFrames;
     private double         cellDiameter;
     private double      extrusionDuration;
+    private double      divisionDuration;
     private int         neuralnetworkNbFilters;
     private int         neuralnetworkBatchSize;
     private int         neuralnetworkNbEpochs;
@@ -97,6 +98,10 @@ public class DeXtrusionConfig
                 case "extrusion_duration":
                     extrusionDuration = Double.parseDouble(value);
                     break;
+                    
+                case "division_duration":
+                    divisionDuration = Double.parseDouble(value);
+                    break;
 
                 case "neuralnetwork_nb_filters":
                     neuralnetworkNbFilters = Integer.parseInt(value);
@@ -155,6 +160,7 @@ public class DeXtrusionConfig
     public int[]     getNbTemporalFrames()             { return nbTemporalFrames; }
     public double       getCellDiameter()                 { return cellDiameter; }
     public double    getExtrusionDuration()            { return extrusionDuration; }
+    public double    getDivisionDuration()            { return divisionDuration; }
     public int       getNeuralnetworkNbFilters()       { return neuralnetworkNbFilters; }
     public int       getNeuralnetworkBatchSize()       { return neuralnetworkBatchSize; }
     public int       getNeuralnetworkNbEpochs()        { return neuralnetworkNbEpochs; }
@@ -201,6 +207,7 @@ public class DeXtrusionConfig
             "nbTemporalFrames=%s%n" +
             "cellDiameter=%d%n" +
             "extrusionDuration=%.1f%n" +
+            "divisionDuration=%.1f%n" +
             "neuralnetworkNbFilters=%d%n" +
             "neuralnetworkBatchSize=%d%n" +
             "neuralnetworkNbEpochs=%d%n" +
@@ -213,6 +220,7 @@ public class DeXtrusionConfig
             Arrays.toString(nbTemporalFrames),
             cellDiameter,
             extrusionDuration,
+            divisionDuration,
             neuralnetworkNbFilters,
             neuralnetworkBatchSize,
             neuralnetworkNbEpochs,

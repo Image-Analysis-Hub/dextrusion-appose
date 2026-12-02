@@ -21,6 +21,8 @@
  */
 package fiji.plugin.appose.dextrusion;
 
+import java.io.File;
+
 import org.scijava.ItemVisibility;
 import org.scijava.command.Command;
 import org.scijava.plugin.Parameter;
@@ -37,6 +39,9 @@ public class AdvancedParameters implements Command
 	
 	@Parameter( label = "Use model(s) ", choices = {"notum_all", "notum_Ext", "notum_ExtSOP"}, description="Choose trained model to use for the detection, see https://github.com/Image-Analysis-Hub/DeXtrusion/tree/main?tab=readme-ov-file#dexnets-dextrusion-neural-networks " )
 	public String model_choice = "notum_all";
+	
+	@Parameter(label = "Custom model(s) folder", style = "directory", required = false, description="Choose folder that contains the trained model(s)" )
+	private File custom_model = null;
 	
 	@Parameter( label="-------", description="Information",  visibility=ItemVisibility.MESSAGE )
 	private String para_advanced = "-------- Running parameters";

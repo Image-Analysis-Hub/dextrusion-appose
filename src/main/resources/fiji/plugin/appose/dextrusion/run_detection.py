@@ -87,6 +87,7 @@ if True:
 		from tifffile import imread
 		input_movie = imread( movie_path )
 		extrusion_duration = 4.5
+		division_duration = 2
 		group_size = 150000
 		extrusion_threshold = 180
 		extrusion_volume = 800
@@ -117,14 +118,14 @@ if True:
     		maximum= nsteps,
     		message=f"DeXtrusion event detection (takes time)"
 			)
-			dexter.detect_events(input_movie, model_list, cell_diameter, extrusion_duration, shift_xy, shift_time, group_size=group_size)
+			dexter.detect_events(input_movie, model_list, cell_diameter, extrusion_duration, division_duration, shift_xy, shift_time, group_size=group_size)
 		else:
 			## open and process a movie
 			if os.path.exists( imgfile ):
 				task.update( current=cur, maximum=nsteps, message=f"Detecting events on movie "+str(imgfile)+" (takes time)" )
 				## Detect events
 				dexter.detect_events_onmovie( imgfile, models=model_list, 
-                                     cell_diameter=cell_diameter, extrusion_duration=extrusion_duration, 
+                                     cell_diameter=cell_diameter, extrusion_duration=extrusion_duration, division_duration=division_duration, 
                                      dxy=shift_xy, dz=shift_time, 
                                      group_size=group_size )
 	
