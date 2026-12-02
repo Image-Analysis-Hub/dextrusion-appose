@@ -174,12 +174,12 @@ public class Detection extends DynamicCommand implements Initializable
 		infoItem.setPersisted(false);
 
 		// check if extrusion and division are in the list of events
-		boolean hasExtrusion = Arrays.asList(event_names).contains("extrusion");
+		boolean hasExtrusion = Arrays.asList(event_names).contains("cell_extrusion");
 		if (!hasExtrusion) 
 		{
 			setInput("extrusion_duration", 0);
 		}
-		boolean hasDivision = Arrays.asList(event_names).contains("division");
+		boolean hasDivision = Arrays.asList(event_names).contains("cell_division");
 		if (!hasDivision) 
 		{
 			setInput("division_duration", 0);
@@ -390,7 +390,7 @@ public class Detection extends DynamicCommand implements Initializable
 		// Put all parameters to pass to run dextrusion
 		inputs.put( "cell_diameter", cell_diameter );
 		inputs.put( "extrusion_duration", extrusion_duration );
-		inputs.put( "divission_duration", division_duration );
+		inputs.put( "division_duration", division_duration );
 		//inputs.put( "model", modelDirectory.getAbsolutePath() );
 		inputs.put( "model", model_dir );
 		inputs.put( "get_probabilities", get_probabilities );
