@@ -221,6 +221,11 @@ public class CheckRois
         height = imp.getHeight();
         int nSlices = imp.getNSlices();
         int nFrames = imp.getNFrames();
+        if ( nSlices > 1 & nFrames == 1 )
+        {
+        	// inverted Z and times, should reorder
+        	IJ.run(imp, "Properties...", "channels=1 slices=1 frames="+nSlices+"");
+        }
         maxframes = Math.max(nSlices, nFrames);
 		
 		tw = new TextWindow("Instructions", 
