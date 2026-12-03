@@ -86,6 +86,7 @@ if True:
 
 		from tifffile import imread
 		input_movie = imread( movie_path )
+        bin_threshold = 125
 		extrusion_duration = 4.5
 		division_duration = 2
 		group_size = 150000
@@ -147,7 +148,7 @@ if True:
 					
 				if input_image:
 					rois_evt = dexter.get_event_rois(icat=evt_index, volume_threshold=volume, proba_threshold=threshold, 
-					thres=125, disxy=dist_xy, dist=dist_time, astype="dict", catname=event)
+					thres=bin_threshold, disxy=dist_xy, dist=dist_time, astype="dict", catname=event)
 					for roi in rois_evt:
 						rois.append(roi)
 				else:

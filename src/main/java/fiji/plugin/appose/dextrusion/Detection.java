@@ -382,6 +382,7 @@ public class Detection extends DynamicCommand implements Initializable
 
 		int shift_xy = Integer.valueOf( prefService.get(AdvancedParameters.class, "shift_xy", "10") );
 		int shift_t = Integer.valueOf( prefService.get(AdvancedParameters.class, "shift_t", "2") );
+		int bin_threshold = Integer.valueOf( prefService.get(AdvancedParameters.class, "bin_threshold", "125") );
 		
 		// Still ask these two parameters to allow to use movie of different scales than the model
 		//double cell_diameter = config.getCellDiameter();
@@ -399,6 +400,7 @@ public class Detection extends DynamicCommand implements Initializable
 		inputs.put( "dist_time", dist_time );
 		inputs.put( "shift_xy", shift_xy );
 		inputs.put( "shift_time", shift_t );
+		inputs.put( "bin_threshold", bin_threshold );
 		
 		inputs.put( "event_roi_names", event_names );
 		

@@ -58,6 +58,9 @@ public class AdvancedParameters implements Command
 	@Parameter( label="Peak temporal distance", description="Try to separate close events: temporal distance between possible events" )
 	private int distime = 4;
 	
+	@Parameter( label="Binary threshold", description="Threshold to create the positive volumes" )
+	private int bin_threshold = 125;
+	
 	@Parameter( label="-------", description="Information",  visibility=ItemVisibility.MESSAGE )
 	private String info_advanced = "-------- Computation parameters";
 	
